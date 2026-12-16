@@ -13,6 +13,7 @@
   function resize() { cvs.width = innerWidth * devicePixelRatio; cvs.height = innerHeight * devicePixelRatio; }
   addEventListener('resize', resize); resize();
 
+  document.getElementById('open-menu').addEventListener('click', () => menu.open());
   menu.on('open', () => { paused = true; });
   menu.on('close', () => { paused = false; });
   menu.on('setting', ({ key, value }) => console.log('setting', key, '=', value));
