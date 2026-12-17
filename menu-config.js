@@ -65,6 +65,7 @@ const menuConfig = {
         { id: 'details', title: 'Details', type: 'detail', placeholder: 'Select an item' },
       ],
     },
+    Teleports.tab,
     {
       id: 'character', label: 'Character', icon: '🧙', layout: 'columns-3',
       sections: [
@@ -140,3 +141,4 @@ const menuConfig = {
 };
 
 const menu = new GameMenu(document.getElementById('menu-root'), menuConfig);
+Teleports.attach(menu);

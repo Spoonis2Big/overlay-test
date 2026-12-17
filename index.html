@@ -4,18 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Game Menu Overlay</title>
-  <meta name="claude:search" content="A pop-out game menu overlay with tabs for inventory, character, quests and settings, shown over an animated game scene. Each tab is split into panels that scroll on their own, such as an item grid, a details pane and settings sliders and toggles. Similar to an RPG pause menu or inventory screen." />
+  <meta name="claude:search" content="A pop-out game menu overlay with tabs for inventory, character, quests and settings, plus an RSPS-style teleport interface, shown over an animated game scene. Each tab is split into panels that scroll on their own, such as an item grid, a details pane and settings sliders and toggles. The teleport tab has categories, a searchable destination list with favorites, and a details panel with requirements, a wilderness warning and a Teleport button. Similar to an RPG pause menu." />
   <link rel="stylesheet" href="menu.css" />
+  <link rel="stylesheet" href="teleports.css" />
 </head>
 <body>
   <!-- Stand-in for your game. Replace with your own canvas/renderer. -->
   <canvas id="game"></canvas>
-  <div class="hud-hint"><button class="btn" id="open-menu">Open menu</button> or press <kbd>Esc</kbd> / <kbd>Tab</kbd></div>
+  <div class="hud-loc" id="hud-loc">Thornwick<small>Home</small></div>
+  <div class="tp-toast" id="tp-toast" aria-live="polite"></div>
+  <div class="hud-hint">
+    <button class="btn" id="open-menu">Open menu</button>
+    <button class="btn" id="open-tp">Teleports</button>
+    or press <kbd>Esc</kbd> / <kbd>Tab</kbd> for the menu, <kbd>T</kbd> for teleports
+  </div>
 
   <!-- The menu mounts itself here -->
   <div id="menu-root"></div>
 
   <script src="menu.js"></script>
+  <script src="teleports.js"></script>
   <script src="menu-config.js"></script>
   <script src="demo-game.js"></script>
 </body>

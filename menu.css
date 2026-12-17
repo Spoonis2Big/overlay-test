@@ -42,12 +42,16 @@ kbd {
   background: rgba(0, 0, 0, 0);
   backdrop-filter: blur(0px);
   pointer-events: none;
-  transition: background .25s ease, backdrop-filter .25s ease;
+  /* hidden when closed so nothing inside can catch clicks or keyboard focus; wait for the close animation first */
+  visibility: hidden;
+  transition: background .25s ease, backdrop-filter .25s ease, visibility 0s linear .28s;
 }
 .menu-overlay.open {
   background: rgba(0, 0, 0, .55);
   backdrop-filter: blur(3px);
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .menu-window {
